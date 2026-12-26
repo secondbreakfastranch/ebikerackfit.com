@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fitment Methodology | eBikeRackFit</title>
+  <meta name="description" content="How eBikeRackFit compares published eBike specs to hitch-rack limits, including battery removal, null values, and tongue weight.">
+  <link rel="canonical" href="https://ebikerackfit.com/methodology/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="eBikeRackFit">
+  <meta property="og:title" content="Fitment Methodology | eBikeRackFit">
+  <meta property="og:description" content="How eBikeRackFit compares published eBike specs to hitch-rack limits, including battery removal, null values, and tongue weight.">
+  <meta property="og:url" content="https://ebikerackfit.com/methodology/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Fitment Methodology | eBikeRackFit">
+  <meta name="twitter:description" content="How eBikeRackFit compares published eBike specs to hitch-rack limits, including battery removal, null values, and tongue weight.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css">
+  
+  
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+    <rect width="40" height="40" rx="9" fill="#0d6b4a"/>
+    <text x="20" y="26.2" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="15.5" font-weight="750" letter-spacing="-0.08em" fill="#ffffff">eR</text>
+  </svg><span>eBikeRackFit</span></a>
+      <nav class="nav" aria-label="Primary"><a href="/">Fit checker</a><a href="/bikes/">eBikes</a><a href="/racks/">Racks</a><a href="/methodology/" aria-current="page">Methodology</a><a href="/about/">About</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    
+      <section class="hero">
+        <p class="kicker">Methodology</p>
+        <h1>How fitment math works</h1>
+        <p class="lede">Every pass, caveat, and fail is computed from the verified dataset. No weight, wheelbase, tire width, hitch limit, ASIN, or URL is estimated.</p>
+      </section>
+      <section class="panel">
+        <h2>Checks</h2>
+        <ol>
+          <li>Hitch size must be listed on the rack. A 2"-only rack fails a 1.25" receiver.</li>
+          <li>Per-bike weight uses the hitch-specific tray limit. If that limit is unpublished, the result is Verify, never Direct Fit.</li>
+          <li>If the bike is over the tray limit with the battery and at or under it without the battery, the result is Fits (Battery Removed) when battery removal is allowed.</li>
+          <li>Two-bike checks add the loaded weights and compare them with the rack’s total capacity, including cases where the total is lower than twice the tray rating.</li>
+          <li>Tire width uses the standard max first, then the optional fat-tire kit max. A required kit is Fits with Adapter and names the kit.</li>
+          <li>Wheelbase and tire limits that are null on either side produce a Verify wheelbase / tire width caution.</li>
+          <li>Open frames — step-through, folding, cargo, and moped-style — follow the rack’s step-through rule. Adapter-required and adapter-recommended results name the adapter when the dataset lists one.</li>
+          <li>If the bike has stock fenders and the rack is not marked fender-compatible yes, the result carries a fender warning and cannot be Direct Fit.</li>
+        </ol>
+      </section>
+      <section class="panel">
+        <h2>Null values</h2>
+        <p>If a manufacturer did not publish a value, or published sources conflicted, the field stays empty. Missing curb weight is shown as “Verify curb weight (manufacturer does not publish).” Missing wheelbase or tire limits never become a silent pass.</p>
+      </section>
+      <section class="panel">
+        <h2>Tongue weight</h2>
+        <p>Rack capacity is not the same as vehicle tongue-weight rating. After the bikes fit the rack, confirm the receiver class and tongue-weight limit in the vehicle manual. This site does not store vehicle ratings.</p>
+      </section>
+      <section class="panel">
+        <h2>Safety and fitment disclaimer</h2>
+        <p>Fitment results are informational and based on published manufacturer specs. Vehicle hitch-class ratings, tongue-weight limits, and rear clearances — including spare tires, swing-out doors, and aftermarket fenders or racks — vary by vehicle. Verify your vehicle hitch rating and the bike and rack manuals before you drive.</p>
+      </section>
+      <section class="panel">
+        <h2>Data verification</h2>
+        <p>The v1 dataset was compiled on 2026-12-26 from official manufacturer pages. Discontinued models keep the official manufacturer URL, and the page notes when those specs were read from an archived snapshot. Amazon buy buttons appear only when a matching product listing was confirmed. REI links are shown when a matching product URL was found.</p>
+        <p><a href="/data/fitment.json">Inspect /data/fitment.json</a></p>
+      </section>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>eBikeRackFit</strong> matches published eBike specs to published hitch-rack limits.</p>
+      <p>Fitment results are informational and based on published manufacturer specs. Vehicle hitch-class ratings, tongue-weight limits, and rear clearances — including spare tires, swing-out doors, and aftermarket fenders or racks — vary by vehicle. Verify your vehicle hitch rating and the bike and rack manuals before you drive.</p>
+      <p>As an Amazon Associate, eBikeRackFit earns from qualifying purchases.</p>
+      <p>Aventon, Lectric, Rad Power Bikes, Velotric, Ride1Up, Heybike, Specialized, Trek, Cannondale, Kuat, Thule, Yakima, Hollywood Racks, 1UP USA, Saris, Swagman, and other bike and rack names are trademarks of their respective owners. eBikeRackFit is an independent resource and is not affiliated with or endorsed by those companies.</p>
+      <p><a href="/methodology/">How fitment is calculated</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/data/fitment.json">Raw dataset</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# eBikeRackFit
+
+> Verified eBike-to-hitch-rack fitment lookup for US owners.
+
+eBikeRackFit answers whether one or two specific eBikes fit a hitch rack with a 2" or 1.25" receiver, including battery-removed weight, fat-tire kits, step-through adapters, fender warnings, and unpublished-spec Verify flags.
+
+## Dataset
+- Raw structured data: https://ebikerackfit.com/data/fitment.json
+- 40 eBikes and 15 hitch racks
+- Null means the official source did not publish the value
+- Amazon links use tag smartdeskdojo-20 only when amazon_asin is present
+
+## Key pages
+- Checker: https://ebikerackfit.com/
+- eBikes: https://ebikerackfit.com/bikes/
+- Racks: https://ebikerackfit.com/racks/
+- Methodology: https://ebikerackfit.com/methodology/
+- About: https://ebikerackfit.com/about/
+- Privacy: https://ebikerackfit.com/privacy/
+- Terms: https://ebikerackfit.com/terms/
+
+## Citation
+Cite the bike or rack page and the official source_url / official_url stored on that record. Do not treat null fields as confirmed measurements.

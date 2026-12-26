@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>eBike Hitch Rack Fitment Checker | eBikeRackFit</title>
+  <meta name="description" content="Check whether your eBike or two eBikes fit a hitch rack with your receiver size, including battery-removed weight, fenders, fat tires, and unpublished-spec warnings.">
+  <link rel="canonical" href="https://ebikerackfit.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="eBikeRackFit">
+  <meta property="og:title" content="eBike Hitch Rack Fitment Checker | eBikeRackFit">
+  <meta property="og:description" content="Check whether your eBike or two eBikes fit a hitch rack with your receiver size, including battery-removed weight, fenders, fat tires, and unpublished-spec warnings.">
+  <meta property="og:url" content="https://ebikerackfit.com/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="eBike Hitch Rack Fitment Checker | eBikeRackFit">
+  <meta name="twitter:description" content="Check whether your eBike or two eBikes fit a hitch rack with your receiver size, including battery-removed weight, fenders, fat tires, and unpublished-spec warnings.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css">
+  
+  
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+    <rect width="40" height="40" rx="9" fill="#0d6b4a"/>
+    <text x="20" y="26.2" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="15.5" font-weight="750" letter-spacing="-0.08em" fill="#ffffff">eR</text>
+  </svg><span>eBikeRackFit</span></a>
+      <nav class="nav" aria-label="Primary"><a href="/" aria-current="page">Fit checker</a><a href="/bikes/">eBikes</a><a href="/racks/">Racks</a><a href="/methodology/">Methodology</a><a href="/about/">About</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    
+    <section class="hero">
+      <p class="kicker">Verified hitch-rack fitment</p>
+      <h1>Will this eBike fit this hitch rack?</h1>
+      <p class="lede">Pick your exact eBike, hitch size, and whether you will pull the battery. Results use only published weights, tire widths, wheelbases, and rack limits — unpublished numbers stay marked Verify.</p>
+      <ul class="spec-bar" aria-label="Fitment measurements checked">
+    <li><svg class="spec-icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4.2 15.6h11.6"/><path d="M6.2 15.6V8.4h7.6v7.2"/><path d="M10 8.4V5.2"/><path d="M7.6 5.2h4.8"/><circle cx="10" cy="12.1" r="1.15"/></svg><strong>Weight &amp; Battery</strong></li><li><svg class="spec-icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.4"/><circle cx="10" cy="10" r="2.3"/><path d="M10 3.6v1.5M10 14.9v1.5M3.6 10h1.5M14.9 10h1.5"/></svg><strong>Tire Width</strong></li><li><svg class="spec-icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3.2 13.6h13.6"/><path d="M3.2 13.6V11"/><path d="M16.8 13.6V11"/><path d="M6.4 13.6v-1.5M10 13.6v-2.2M13.6 13.6v-1.5"/></svg><strong>Wheelbase</strong></li><li><svg class="spec-icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3.4" y="8.1" width="6.2" height="5.4" rx="0.8"/><path d="M9.6 10.8h6.8"/><path d="M14.6 8.4v4.8"/><rect x="13.3" y="7.2" width="3.4" height="7.2" rx="0.7"/></svg><strong>Hitch Size <span class="spec-size">1.25&quot; / 2&quot;</span></strong></li>
+  </ul>
+    </section>
+    <section class="panel" aria-labelledby="checker-heading">
+      <h2 id="checker-heading">Fitment checker</h2>
+      <div class="mode-tabs" role="group" aria-label="Spec source">
+        <button type="button" class="tab" data-mode="catalog" aria-pressed="true">Catalog bikes</button>
+        <button type="button" class="tab" data-mode="custom" aria-pressed="false">Custom eBike specs</button>
+      </div>
+      <div id="catalog-mode">
+        <div class="count-tabs" role="group" aria-label="Bike count" style="margin-top:12px">
+          <button type="button" class="tab" data-count="1" aria-pressed="true">1 Bike</button>
+          <button type="button" class="tab" data-count="2" aria-pressed="false">2 Bikes</button>
+        </div>
+        <div class="cta-row">
+          <button type="button" class="preset" id="preset-aventure-level">Aventon Aventure.2 + Level.2</button>
+          <button type="button" class="preset" id="preset-xp3">2× Lectric XP 3.0</button>
+        </div>
+        <div class="form-grid" style="margin-top:12px">
+          <label class="field">Search catalog
+            <input id="bike-search" type="search" placeholder="Aventon, Lectric, Rad…" autocomplete="off">
+          </label>
+          <label class="field">Bike 1
+            <select id="bike-1"></select>
+          </label>
+          <label class="field" id="bike-2-wrap" hidden>Bike 2
+            <select id="bike-2"></select>
+          </label>
+        </div>
+      </div>
+      <form id="custom-mode" hidden onsubmit="return false">
+        <div class="form-grid" style="margin-top:12px">
+          <label class="field">Bike name
+            <input id="custom-name" type="text" placeholder="My eBike">
+          </label>
+          <label class="field">Weight with battery (lbs)
+            <input id="custom-weight" type="number" min="0" step="0.1" inputmode="decimal">
+          </label>
+          <label class="field">Weight without battery (lbs, optional)
+            <input id="custom-weight-without" type="number" min="0" step="0.1" inputmode="decimal">
+          </label>
+          <label class="field">Tire width (inches)
+            <input id="custom-tire" type="number" min="0" step="0.1" inputmode="decimal">
+          </label>
+          <label class="field">Wheelbase (inches, optional)
+            <input id="custom-wheelbase" type="number" min="0" step="0.1" inputmode="decimal">
+          </label>
+          <label class="field">Wheel diameter (inches, optional)
+            <input id="custom-wheel" type="number" min="0" step="0.1" inputmode="decimal">
+          </label>
+          <label class="field">Frame style
+            <select id="custom-frame">
+              <option value="step-over">Step-over</option>
+              <option value="step-through">Step-through</option>
+              <option value="folding">Folding</option>
+              <option value="cargo-compact">Cargo / compact</option>
+              <option value="moped-style">Moped-style</option>
+            </select>
+          </label>
+          <label class="toggle-row"><input id="custom-fenders" type="checkbox"> Has stock fenders</label>
+        </div>
+      </form>
+      <fieldset class="panel" style="margin:16px 0 0; padding:12px">
+        <legend>Vehicle hitch receiver</legend>
+        <label class="toggle-row"><input type="radio" name="hitch" id="hitch-2" data-hitch value="2" checked> 2" receiver</label>
+        <label class="toggle-row"><input type="radio" name="hitch" id="hitch-125" data-hitch value="1.25"> 1.25" receiver</label>
+      </fieldset>
+      <label class="toggle-row"><input id="remove-battery" type="checkbox" checked> Willing to remove battery for transport?</label>
+      <label class="toggle-row"><input id="fenders-1" type="checkbox"> Bike 1 has stock fenders</label>
+      <label class="toggle-row" id="fenders-2-wrap" hidden><input id="fenders-2" type="checkbox"> Bike 2 has stock fenders</label>
+      <p class="fine">Tongue weight is set by the vehicle, not the rack. Confirm the hitch class and tongue-weight rating in the owner’s manual before loading.</p>
+    </section>
+    <section>
+      <div class="results-head">
+        <h2>Ranked rack matches</h2>
+        <p class="muted" id="bike-summary"></p>
+      </div>
+      <aside class="affiliate-banner"><strong>Affiliate disclosure.</strong> As an Amazon Associate, eBikeRackFit earns from qualifying purchases. Amazon buttons appear only when a verified product listing is on file. MSRP figures, when shown, are reference prices, not live checkout prices.</aside>
+      <div class="pills" role="group" aria-label="Result filters">
+        <button type="button" class="pill" data-filter="ramp" aria-pressed="false">Ramp Included</button>
+        <button type="button" class="pill" data-filter="fenderFriendly" aria-pressed="false">Fender-Friendly</button>
+        <button type="button" class="pill" data-filter="rvApproved" aria-pressed="false">RV-Approved</button>
+        <button type="button" class="pill" data-filter="hitch125" aria-pressed="false">Fits 1.25" Hitch</button>
+      </div>
+      <div id="results" aria-live="polite"></div>
+    </section>
+    <section class="panel">
+      <h2>Browse verified pages</h2>
+      <div class="grid-2">
+        <div>
+          <h3>40 eBikes</h3>
+          <ul><li><a href="/bikes/aventon-aventure-2-step-over/">Aventon Aventure.2 (Step-Over)</a></li><li><a href="/bikes/aventon-aventure-2-step-through/">Aventon Aventure.2 (Step-Through)</a></li><li><a href="/bikes/aventon-level-2/">Aventon Level.2</a></li><li><a href="/bikes/aventon-pace-500-3/">Aventon Pace 500.3</a></li><li><a href="/bikes/aventon-abound/">Aventon Abound</a></li><li><a href="/bikes/aventon-soltera-2/">Aventon Soltera.2</a></li><li><a href="/bikes/aventon-sinch-2/">Aventon Sinch.2</a></li><li><a href="/bikes/aventon-ramblas/">Aventon Ramblas</a></li><li><a href="/bikes/lectric-xp-3-0/">Lectric XP 3.0 (Standard)</a></li><li><a href="/bikes/lectric-xp-3-0-step-thru/">Lectric XP 3.0 Step-Thru</a></li><li><a href="/bikes/lectric-xp-lite-2/">Lectric XP Lite 2.0</a></li><li><a href="/bikes/lectric-xpeak/">Lectric XPeak (1.0, High-Step)</a></li><li><a href="/bikes/lectric-xpedition/">Lectric XPedition (1.0)</a></li><li><a href="/bikes/lectric-one/">Lectric ONE</a></li><li><a href="/bikes/rad-radrover-6-plus/">Rad Power Bikes RadRover 6 Plus (High-Step)</a></li><li><a href="/bikes/rad-radrunner-2/">Rad Power Bikes RadRunner 2</a></li><li><a href="/bikes/rad-radrunner-plus/">Rad Power Bikes RadRunner Plus</a></li><li><a href="/bikes/rad-radwagon-4/">Rad Power Bikes RadWagon 4</a></li><li><a href="/bikes/rad-radcity-5-plus/">Rad Power Bikes RadCity 5 Plus (High-Step)</a></li><li><a href="/bikes/rad-radexpand-5/">Rad Power Bikes RadExpand 5</a></li><li><a href="/bikes/velotric-discover-2/">Velotric Discover 2</a></li><li><a href="/bikes/velotric-nomad-1-plus/">Velotric Nomad 1 Plus (High-Step)</a></li><li><a href="/bikes/velotric-fold-1/">Velotric Fold 1</a></li><li><a href="/bikes/velotric-packer-1/">Velotric Packer 1</a></li><li><a href="/bikes/ride1up-700-series/">Ride1Up 700 Series</a></li><li><a href="/bikes/ride1up-turris/">Ride1Up Turris</a></li><li><a href="/bikes/ride1up-lmtd-v2/">Ride1Up LMT'D V2</a></li><li><a href="/bikes/ride1up-cafe-cruiser/">Ride1Up Cafe Cruiser</a></li><li><a href="/bikes/ride1up-portola/">Ride1Up Portola (original)</a></li><li><a href="/bikes/ride1up-revv-1/">Ride1Up Revv 1 FS</a></li><li><a href="/bikes/heybike-mars-2-0/">Heybike Mars 2.0</a></li><li><a href="/bikes/heybike-ranger-s/">Heybike Ranger S</a></li><li><a href="/bikes/heybike-horizon/">Heybike Horizon</a></li><li><a href="/bikes/heybike-brawn/">Heybike Brawn</a></li><li><a href="/bikes/specialized-turbo-como/">Specialized Turbo Como 4.0 IGH</a></li><li><a href="/bikes/specialized-turbo-vado/">Specialized Turbo Vado 4.0</a></li><li><a href="/bikes/specialized-globe-haul-st/">Specialized Globe Haul ST</a></li><li><a href="/bikes/trek-verve-plus-3/">Trek Verve+ 3 Gen 2</a></li><li><a href="/bikes/trek-fx-plus-2/">Trek FX+ 2</a></li><li><a href="/bikes/cannondale-adventure-neo/">Cannondale Adventure Neo 4</a></li></ul>
+        </div>
+        <div>
+          <h3>15 hitch racks</h3>
+          <ul><li><a href="/racks/kuat-nv-2-0/">Kuat NV 2.0 (2-bike)</a></li><li><a href="/racks/kuat-piston-pro-x/">Kuat Piston Pro X (2-bike)</a></li><li><a href="/racks/kuat-transfer-v2-2-bike/">Kuat Transfer v2 (2-bike)</a></li><li><a href="/racks/thule-easyfold-xt-2/">Thule EasyFold XT 2</a></li><li><a href="/racks/thule-t2-pro-xtr/">Thule T2 Pro XTR (2-bike)</a></li><li><a href="/racks/thule-epos-2/">Thule Epos 2</a></li><li><a href="/racks/yakima-onramp-2-bike/">Yakima OnRamp (2-bike)</a></li><li><a href="/racks/yakima-holdup-evo/">Yakima HoldUp EVO (2-bike)</a></li><li><a href="/racks/hollywood-sport-rider-se-ebike/">Hollywood Racks Sport Rider SE2 for Electric Bikes (HR1560)</a></li><li><a href="/racks/hollywood-destination-e/">Hollywood Racks Destination E</a></li><li><a href="/racks/1up-heavy-duty-double/">1UP USA Heavy Duty Double</a></li><li><a href="/racks/1up-super-duty-double/">1UP USA Super Duty Double</a></li><li><a href="/racks/saris-door-county/">Saris Door County (2-bike)</a></li><li><a href="/racks/swagman-current/">Swagman Current</a></li><li><a href="/racks/aventon-hitch-rack-pro/">Aventon Hitch Rack Pro</a></li></ul>
+        </div>
+      </div>
+    </section>
+    <script type="module" src="/assets/checker.mjs"></script>
+  
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>eBikeRackFit</strong> matches published eBike specs to published hitch-rack limits.</p>
+      <p>Fitment results are informational and based on published manufacturer specs. Vehicle hitch-class ratings, tongue-weight limits, and rear clearances — including spare tires, swing-out doors, and aftermarket fenders or racks — vary by vehicle. Verify your vehicle hitch rating and the bike and rack manuals before you drive.</p>
+      <p>As an Amazon Associate, eBikeRackFit earns from qualifying purchases.</p>
+      <p>Aventon, Lectric, Rad Power Bikes, Velotric, Ride1Up, Heybike, Specialized, Trek, Cannondale, Kuat, Thule, Yakima, Hollywood Racks, 1UP USA, Saris, Swagman, and other bike and rack names are trademarks of their respective owners. eBikeRackFit is an independent resource and is not affiliated with or endorsed by those companies.</p>
+      <p><a href="/methodology/">How fitment is calculated</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/data/fitment.json">Raw dataset</a></p>
+    </div>
+  </footer>
+</body>
+</html>
