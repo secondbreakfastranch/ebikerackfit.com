@@ -1,0 +1,13 @@
+{
+  "name": "ebikerackfit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static eBike-to-hitch-rack fitment lookup for ebikerackfit.com",
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "test": "node --test tests/fitment.test.mjs",
+    "check-links": "node scripts/check-links.mjs",
+    "preview": "python3 -m http.server 4173 --bind 127.0.0.1 --directory dist"
+  }
+}
