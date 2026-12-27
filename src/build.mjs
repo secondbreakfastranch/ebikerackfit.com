@@ -62,6 +62,65 @@ function nav(current) {
     .join("");
 }
 
+const GA_MEASUREMENT_ID = "G-7X8VXDCEK2";
+
+const GA4_HEAD = `<!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '${GA_MEASUREMENT_ID}');
+  </script>`;
+
+const AFFILIATE_CLICK_SCRIPT = `<script>
+(function () {
+  var retailerHosts = ["amazon.com", "amzn.to", "rei.com", "backcountry.com"];
+  function hostMatches(hostname) {
+    var host = String(hostname || "").toLowerCase();
+    for (var i = 0; i < retailerHosts.length; i++) {
+      var domain = retailerHosts[i];
+      if (host === domain || host.slice(-(domain.length + 1)) === "." + domain) return true;
+    }
+    return false;
+  }
+  function isAffiliateLink(anchor, url) {
+    if (url.protocol !== "http:" && url.protocol !== "https:") return false;
+    if (url.hostname === window.location.hostname) return false;
+    var rel = (anchor.getAttribute("rel") || "").toLowerCase();
+    if ((" " + rel + " ").indexOf(" sponsored ") !== -1) return true;
+    if (anchor.hasAttribute("data-affiliate")) return true;
+    if (hostMatches(url.hostname)) return true;
+    if (anchor.classList.contains("btn") && anchor.classList.contains("primary")) return true;
+    var text = String(anchor.textContent || "").trim().toLowerCase();
+    if (/\\b(buy|check price|view at)\\b/.test(text)) return true;
+    return false;
+  }
+  document.addEventListener("click", function (event) {
+    var target = event.target;
+    if (!target || typeof target.closest !== "function") return;
+    var anchor = target.closest("a[href]");
+    if (!anchor) return;
+    var href = anchor.href;
+    var url;
+    try {
+      url = new URL(href, window.location.href);
+    } catch (err) {
+      return;
+    }
+    if (!isAffiliateLink(anchor, url)) return;
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "affiliate_click", {
+        retailer: url.hostname,
+        link_url: href,
+        link_text: String(anchor.textContent || "").trim(),
+        page_path: window.location.pathname
+      });
+    }
+  });
+})();
+</script>`;
+
 function layout({ title, description, canonical, current, body, jsonLd = [], extraHead = "" }) {
   const ld = jsonLd
     .map((obj) => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`)
@@ -71,6 +130,7 @@ function layout({ title, description, canonical, current, body, jsonLd = [], ext
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  ${GA4_HEAD}
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${esc(canonical)}">
@@ -107,6 +167,7 @@ function layout({ title, description, canonical, current, body, jsonLd = [], ext
       <p><a href="/methodology/">How fitment is calculated</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/data/fitment.json">Raw dataset</a></p>
     </div>
   </footer>
+  ${AFFILIATE_CLICK_SCRIPT}
 </body>
 </html>
 `;
@@ -686,7 +747,7 @@ function privacyPage() {
   return layout({
     title: "Privacy Policy | eBikeRackFit",
     description:
-      "Privacy policy for eBikeRackFit: no user accounts, no personal data collected by default, hosting logs, and outbound affiliate cookies.",
+      "Privacy policy for eBikeRackFit: no user accounts, Google Analytics 4 for aggregate page views and outbound retailer clicks, hosting logs, and outbound affiliate cookies.",
     canonical: `${SITE_ORIGIN}/privacy/`,
     current: "",
     body: `
@@ -701,7 +762,11 @@ function privacyPage() {
       </section>
       <section class="panel">
         <h2>Hosting and server logs</h2>
-        <p>The site is served as static files. The hosting provider may keep standard access logs such as IP address, browser user agent, requested URL, and time of request. Those logs are used to operate and secure the site. eBikeRackFit does not add its own analytics or advertising scripts.</p>
+        <p>The site is served as static files. The hosting provider may keep standard access logs such as IP address, browser user agent, requested URL, and time of request. Those logs are used to operate and secure the site.</p>
+      </section>
+      <section class="panel">
+        <h2>Google Analytics 4</h2>
+        <p>eBikeRackFit uses Google Analytics 4 to measure aggregate page views and outbound retailer link clicks. This site does not use ad networks or retargeting pixels. Google Analytics may process information such as pages visited, device and browser type, approximate location derived from IP address, and the retailer links you click, including the destination URL and link text. You can block this measurement with browser privacy controls or Google's Analytics Opt-out Browser Add-on at <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener" target="_blank">https://tools.google.com/dlpage/gaoptout</a>.</p>
       </section>
       <section class="panel">
         <h2>Outbound links and affiliate cookies</h2>

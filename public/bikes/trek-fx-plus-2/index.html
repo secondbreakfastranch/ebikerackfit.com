@@ -3,6 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X8VXDCEK2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-7X8VXDCEK2');
+  </script>
   <title>Best Hitch Racks for the Trek FX+ 2 | eBikeRackFit</title>
   <meta name="description" content="Verified hitch-rack fitment matrix for the Trek FX+ 2, including weight, tire width, wheelbase, fenders, and battery-removal cases.">
   <link rel="canonical" href="https://ebikerackfit.com/bikes/trek-fx-plus-2/">
@@ -165,5 +173,52 @@
       <p><a href="/methodology/">How fitment is calculated</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/data/fitment.json">Raw dataset</a></p>
     </div>
   </footer>
+  <script>
+(function () {
+  var retailerHosts = ["amazon.com", "amzn.to", "rei.com", "backcountry.com"];
+  function hostMatches(hostname) {
+    var host = String(hostname || "").toLowerCase();
+    for (var i = 0; i < retailerHosts.length; i++) {
+      var domain = retailerHosts[i];
+      if (host === domain || host.slice(-(domain.length + 1)) === "." + domain) return true;
+    }
+    return false;
+  }
+  function isAffiliateLink(anchor, url) {
+    if (url.protocol !== "http:" && url.protocol !== "https:") return false;
+    if (url.hostname === window.location.hostname) return false;
+    var rel = (anchor.getAttribute("rel") || "").toLowerCase();
+    if ((" " + rel + " ").indexOf(" sponsored ") !== -1) return true;
+    if (anchor.hasAttribute("data-affiliate")) return true;
+    if (hostMatches(url.hostname)) return true;
+    if (anchor.classList.contains("btn") && anchor.classList.contains("primary")) return true;
+    var text = String(anchor.textContent || "").trim().toLowerCase();
+    if (/\b(buy|check price|view at)\b/.test(text)) return true;
+    return false;
+  }
+  document.addEventListener("click", function (event) {
+    var target = event.target;
+    if (!target || typeof target.closest !== "function") return;
+    var anchor = target.closest("a[href]");
+    if (!anchor) return;
+    var href = anchor.href;
+    var url;
+    try {
+      url = new URL(href, window.location.href);
+    } catch (err) {
+      return;
+    }
+    if (!isAffiliateLink(anchor, url)) return;
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "affiliate_click", {
+        retailer: url.hostname,
+        link_url: href,
+        link_text: String(anchor.textContent || "").trim(),
+        page_path: window.location.pathname
+      });
+    }
+  });
+})();
+</script>
 </body>
 </html>
