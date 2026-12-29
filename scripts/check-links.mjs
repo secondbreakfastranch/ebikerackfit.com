@@ -45,6 +45,9 @@ const required = [
   "index.html",
   "bikes/index.html",
   "racks/index.html",
+  "tools/hitch-weight-calculator/index.html",
+  "assets/calculator.mjs",
+  "assets/hitch-weight.mjs",
   "methodology/index.html",
   "about/index.html",
   "privacy/index.html",
@@ -75,7 +78,11 @@ try {
 }
 
 const sitemap = readFileSync(join(dist, "sitemap.xml"), "utf8");
-for (const loc of ["https://ebikerackfit.com/privacy/", "https://ebikerackfit.com/terms/"]) {
+for (const loc of [
+  "https://ebikerackfit.com/privacy/",
+  "https://ebikerackfit.com/terms/",
+  "https://ebikerackfit.com/tools/hitch-weight-calculator/",
+]) {
   if (!sitemap.includes(loc)) missing.push(`sitemap missing ${loc}`);
 }
 

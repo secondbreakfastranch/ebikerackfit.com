@@ -96,7 +96,7 @@ function selectedBikes() {
 
 function ctaHtml(rack) {
   const bits = [];
-  const amazon = amazonUrl(rack.amazon_asin, state.data.meta.amazon_tag);
+  const amazon = amazonUrl(rack.amazon_asin);
   if (amazon) {
     bits.push(`<a class="btn primary" href="${amazon}" rel="nofollow sponsored noopener" target="_blank">Check Price on Amazon</a>`);
   }

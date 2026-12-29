@@ -3,8 +3,7 @@
     "site": "ebikerackfit.com",
     "stage": "v1 stage 1 dataset",
     "generated": "2026-12-26",
-    "amazon_tag": "smartdeskdojo-20",
-    "amazon_tag_source": "secondbreakfastranch/smartdeskdojo.com articles (e.g. articles/active-workstation-walking-pads-2026.html); _config.yml does not contain the tag",
+    "amazon_tag_source": "Amazon Associates tag is defined only as AMAZON_TAG in src/fitment.mjs. Dataset records store ASINs, not the tracking ID.",
     "conventions": {
       "units": "inches and pounds",
       "derived": "weight_without_battery_lbs or battery_weight_lbs marked derived in notes were calculated from two published numbers",

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X8VXDCEK2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-7X8VXDCEK2');
+  </script>
+  <title>eBike Hitch Weight Calculator | eBikeRackFit</title>
+  <meta name="description" content="Add catalog eBike weights, rack weight, hitch size, and an optional vehicle tongue-weight rating. See pass, close-to-limit, or over-limit results from published specs.">
+  <link rel="canonical" href="https://ebikerackfit.com/tools/hitch-weight-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="eBikeRackFit">
+  <meta property="og:title" content="eBike Hitch Weight Calculator | eBikeRackFit">
+  <meta property="og:description" content="Add catalog eBike weights, rack weight, hitch size, and an optional vehicle tongue-weight rating. See pass, close-to-limit, or over-limit results from published specs.">
+  <meta property="og:url" content="https://ebikerackfit.com/tools/hitch-weight-calculator/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="eBike Hitch Weight Calculator | eBikeRackFit">
+  <meta name="twitter:description" content="Add catalog eBike weights, rack weight, hitch size, and an optional vehicle tongue-weight rating. See pass, close-to-limit, or over-limit results from published specs.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"eBike Hitch Weight Calculator","url":"https://ebikerackfit.com/tools/hitch-weight-calculator/","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+    <rect width="40" height="40" rx="9" fill="#0d6b4a"/>
+    <text x="20" y="26.2" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="15.5" font-weight="750" letter-spacing="-0.08em" fill="#ffffff">eR</text>
+  </svg><span>eBikeRackFit</span></a>
+      <nav class="nav" aria-label="Primary"><a href="/">Fit checker</a><a href="/bikes/">eBikes</a><a href="/racks/">Racks</a><a href="/tools/hitch-weight-calculator/" aria-current="page">Weight calc</a><a href="/methodology/">Methodology</a><a href="/about/">About</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    
+    <section class="hero">
+      <p class="kicker">Hitch weight calculator</p>
+      <h1>Will this eBike load stay within the rack and hitch ratings?</h1>
+      <p class="lede">Pick one or two catalog eBikes, a hitch rack, and your receiver size. The calculator totals published bike weights plus rack weight, then checks per-bike limits, rack capacity, and an optional vehicle tongue-weight rating.</p>
+    </section>
+    <section class="panel" aria-labelledby="calc-form-heading">
+      <h2 id="calc-form-heading">Load inputs</h2>
+      <div class="count-tabs" role="group" aria-label="Bike count">
+        <button type="button" class="tab" data-count="1" aria-pressed="true">1 Bike</button>
+        <button type="button" class="tab" data-count="2" aria-pressed="false">2 Bikes</button>
+      </div>
+      <div class="form-grid" style="margin-top:12px">
+        <label class="field" for="bike-1">Bike 1
+          <select id="bike-1"></select>
+        </label>
+        <label class="field" id="bike-2-wrap" for="bike-2" hidden>Bike 2
+          <select id="bike-2"></select>
+        </label>
+        <label class="field" for="weight-1">Bike 1 weight (lb)
+          <input id="weight-1" type="number" min="0" step="0.1" inputmode="decimal" autocomplete="off">
+          <span class="fine" id="weight-1-kg">kg shown when a weight is known</span>
+          <span class="fine" id="weight-1-note">Pick a bike to pre-fill weight</span>
+        </label>
+        <label class="field" id="weight-2-wrap" for="weight-2" hidden>Bike 2 weight (lb)
+          <input id="weight-2" type="number" min="0" step="0.1" inputmode="decimal" autocomplete="off">
+          <span class="fine" id="weight-2-kg">kg shown when a weight is known</span>
+          <span class="fine" id="weight-2-note">Pick a bike to pre-fill weight</span>
+        </label>
+        <label class="field" for="rack-select">Hitch rack
+          <select id="rack-select"></select>
+        </label>
+        <label class="field" for="rack-weight">Rack weight (lb)
+          <input id="rack-weight" type="number" min="0" step="0.1" inputmode="decimal" autocomplete="off">
+          <span class="fine" id="rack-weight-kg">kg shown when a weight is known</span>
+          <span class="fine" id="rack-weight-note">Pick a rack to pre-fill weight and capacity</span>
+        </label>
+      </div>
+      <p class="fine" id="rack-limits"></p>
+      <fieldset class="panel tight">
+        <legend>Vehicle hitch receiver</legend>
+        <label class="toggle-row"><input type="radio" name="hitch" id="hitch-2" data-hitch value="2" checked> 2" receiver</label>
+        <label class="toggle-row"><input type="radio" name="hitch" id="hitch-125" data-hitch value="1.25"> 1.25" receiver</label>
+      </fieldset>
+      <label class="field" for="tongue-weight">Vehicle tongue-weight rating (lb, optional)
+        <input id="tongue-weight" type="number" min="0" step="1" inputmode="decimal" autocomplete="off" placeholder="From the owner's manual or hitch sticker">
+      </label>
+      <label class="toggle-row"><input id="remove-battery" type="checkbox"> Remove batteries and subtract each published battery weight</label>
+      <p class="fine">Manual weight overrides stay in pounds. Kilograms are shown for reference. Unpublished dataset values stay marked for manufacturer verification.</p>
+    </section>
+    <section class="panel" aria-labelledby="calc-result-heading">
+      <h2 id="calc-result-heading">Result</h2>
+      <div id="calc-live" class="sr-only" aria-live="polite"></div>
+      <div id="calc-results" aria-live="polite">
+        <div class="empty">Select an eBike and a hitch rack to calculate the load.</div>
+      </div>
+      <noscript><p class="note">This calculator needs JavaScript to total the selected bikes and rack. The published weights and limits are also listed on each bike and rack page.</p></noscript>
+    </section>
+    <section class="panel" aria-labelledby="embed-heading">
+      <h2 id="embed-heading">Embed this calculator</h2>
+      <p>Copy this snippet to embed the calculator. Please keep the credit link to ebikerackfit.com.</p>
+      <label class="field" for="embed-snippet">Embed code
+        <textarea id="embed-snippet" readonly rows="5">&lt;iframe src=&quot;https://ebikerackfit.com/tools/hitch-weight-calculator/?embed=1&quot; title=&quot;eBike hitch weight calculator from eBikeRackFit&quot; width=&quot;100%&quot; height=&quot;920&quot; style=&quot;border:1px solid #d5ddd7;border-radius:12px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;Hitch weight calculator by &lt;a href=&quot;https://ebikerackfit.com/tools/hitch-weight-calculator/&quot;&gt;eBikeRackFit&lt;/a&gt;&lt;/p&gt;</textarea>
+      </label>
+      <div class="cta-row">
+        <button type="button" class="btn secondary" id="copy-embed">Copy embed code</button>
+      </div>
+    </section>
+    <script type="module" src="/assets/calculator.mjs"></script>
+  
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>eBikeRackFit</strong> matches published eBike specs to published hitch-rack limits.</p>
+      <p>Fitment results are informational and based on published manufacturer specs. Vehicle hitch-class ratings, tongue-weight limits, and rear clearances — including spare tires, swing-out doors, and aftermarket fenders or racks — vary by vehicle. Verify your vehicle hitch rating and the bike and rack manuals before you drive.</p>
+      <p>As an Amazon Associate, eBikeRackFit earns from qualifying purchases.</p>
+      <p>Aventon, Lectric, Rad Power Bikes, Velotric, Ride1Up, Heybike, Specialized, Trek, Cannondale, Kuat, Thule, Yakima, Hollywood Racks, 1UP USA, Saris, Swagman, and other bike and rack names are trademarks of their respective owners. eBikeRackFit is an independent resource and is not affiliated with or endorsed by those companies.</p>
+      <p><a href="/methodology/">How fitment is calculated</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/data/fitment.json">Raw dataset</a></p>
+    </div>
+  </footer>
+  <script>
+(function () {
+  var retailerHosts = ["amazon.com", "amzn.to", "rei.com", "backcountry.com"];
+  function hostMatches(hostname) {
+    var host = String(hostname || "").toLowerCase();
+    for (var i = 0; i < retailerHosts.length; i++) {
+      var domain = retailerHosts[i];
+      if (host === domain || host.slice(-(domain.length + 1)) === "." + domain) return true;
+    }
+    return false;
+  }
+  function isAffiliateLink(anchor, url) {
+    if (url.protocol !== "http:" && url.protocol !== "https:") return false;
+    if (url.hostname === window.location.hostname) return false;
+    var rel = (anchor.getAttribute("rel") || "").toLowerCase();
+    if ((" " + rel + " ").indexOf(" sponsored ") !== -1) return true;
+    if (anchor.hasAttribute("data-affiliate")) return true;
+    if (hostMatches(url.hostname)) return true;
+    if (anchor.classList.contains("btn") && anchor.classList.contains("primary")) return true;
+    var text = String(anchor.textContent || "").trim().toLowerCase();
+    if (/\b(buy|check price|view at)\b/.test(text)) return true;
+    return false;
+  }
+  document.addEventListener("click", function (event) {
+    var target = event.target;
+    if (!target || typeof target.closest !== "function") return;
+    var anchor = target.closest("a[href]");
+    if (!anchor) return;
+    var href = anchor.href;
+    var url;
+    try {
+      url = new URL(href, window.location.href);
+    } catch (err) {
+      return;
+    }
+    if (!isAffiliateLink(anchor, url)) return;
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "affiliate_click", {
+        retailer: url.hostname,
+        link_url: href,
+        link_text: String(anchor.textContent || "").trim(),
+        page_path: window.location.pathname
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>

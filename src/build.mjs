@@ -2,6 +2,7 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  AMAZON_TAG,
   SITE_ORIGIN,
   amazonUrl,
   bikeLabel,
@@ -13,6 +14,7 @@ import {
   formatIn,
   isDiscontinuedNote,
 } from "./fitment.mjs";
+import { bikeFaqs, bikeQuickAnswer, faqPageJsonLd, faqSectionHtml, rackFaqs } from "./faq.mjs";
 import {
   DISCLOSURE,
   SAFETY_DISCLAIMER,
@@ -51,6 +53,7 @@ function nav(current) {
     ["/", "Fit checker"],
     ["/bikes/", "eBikes"],
     ["/racks/", "Racks"],
+    ["/tools/hitch-weight-calculator/", "Weight calc"],
     ["/methodology/", "Methodology"],
     ["/about/", "About"],
   ];
@@ -187,7 +190,7 @@ function archiveNote(notes) {
 
 function rackCtas(rack) {
   const bits = [];
-  const amazon = amazonUrl(rack.amazon_asin, data.meta.amazon_tag);
+  const amazon = amazonUrl(rack.amazon_asin);
   if (amazon) {
     bits.push(
       `<a class="btn primary" href="${esc(amazon)}" rel="nofollow sponsored noopener" target="_blank">Check Price on Amazon</a>`
@@ -369,6 +372,7 @@ function homepage() {
       <label class="toggle-row"><input id="fenders-1" type="checkbox"> Bike 1 has stock fenders</label>
       <label class="toggle-row" id="fenders-2-wrap" hidden><input id="fenders-2" type="checkbox"> Bike 2 has stock fenders</label>
       <p class="fine">Tongue weight is set by the vehicle, not the rack. Confirm the hitch class and tongue-weight rating in the owner’s manual before loading.</p>
+      <p><a href="/tools/hitch-weight-calculator/">Check the weight</a> with the hitch weight calculator.</p>
     </section>
     <section>
       <div class="results-head">
@@ -491,37 +495,15 @@ function bikePage(bike) {
           bike.weight_with_battery_lbs
         )} lbs with battery and ${formatLbs(bike.weight_without_battery_lbs)} lbs without battery.</p></section>`;
 
-  const faqs = [
-    {
-      q: `Will a 60 lb tray carry the ${bikeLabel(bike)}?`,
-      a:
-        bike.weight_with_battery_lbs == null
-          ? "The manufacturer does not publish curb weight, so tray capacity cannot be confirmed from this dataset."
-          : bike.weight_with_battery_lbs <= 60
-            ? `Published weight is ${formatLbs(bike.weight_with_battery_lbs)} lbs, which is within a 60 lb tray if other rack limits also pass.`
-            : bike.weight_without_battery_lbs != null && bike.weight_without_battery_lbs <= 60
-              ? `Published weight is ${formatLbs(bike.weight_with_battery_lbs)} lbs with battery and ${formatLbs(bike.weight_without_battery_lbs)} lbs without battery. A 60 lb tray needs the battery removed if the rest of the rack limits pass.`
-              : bike.weight_without_battery_lbs != null
-                ? `Published weight is ${formatLbs(bike.weight_with_battery_lbs)} lbs with battery and ${formatLbs(bike.weight_without_battery_lbs)} lbs without battery. Both figures exceed a 60 lb tray.`
-                : `Published weight is ${formatLbs(bike.weight_with_battery_lbs)} lbs, which exceeds a 60 lb tray. Without-battery weight is not published.`,
-    },
-    {
-      q: `Does the ${bikeLabel(bike)} have stock fenders?`,
-      a: bike.has_stock_fenders
-        ? "Yes. Wheel-hook and conditional-fender racks are flagged instead of treated as a silent pass."
-        : "Stock fenders are not listed as included. Aftermarket fenders can still change wheel-hook fit.",
-    },
-    {
-      q: "How should unpublished specs be read?",
-      a: "A null weight, wheelbase, tire limit, or hitch rating is shown as Verify. It is never treated as a guaranteed pass.",
-    },
-  ];
+  const faqs = bikeFaqs(bike, data.racks);
 
   const body = `
     <section class="hero">
       <p class="kicker">eBike fitment</p>
       <h1>Best Hitch Racks for the ${esc(bikeLabel(bike))} (Verified Fitment Matrix)</h1>
+      <p class="quick-answer">${esc(bikeQuickAnswer(bike, data.racks))}</p>
       <p class="lede">Default matrix: 2" hitch, battery removal allowed, stock fenders as published. Change the controls to recompute.</p>
+      <p><a href="/tools/hitch-weight-calculator/?bike=${esc(bike.id)}">Check the weight</a></p>
       ${archiveNote(bike.notes)}
     </section>
     ${bikeSpecCard(bike)}
@@ -560,10 +542,7 @@ function bikePage(bike) {
       ${picks || `<p>No rack is a direct fit under the default 2" / battery-removal settings. Check caveat rows for adapters, battery removal, or Verify flags.</p>`}
       <p><a href="/?bike=${esc(bike.id)}">Open this bike in the interactive checker</a></p>
     </section>
-    <section class="panel">
-      <h2>FAQ</h2>
-      ${faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}
-    </section>
+    ${faqSectionHtml(faqs, esc)}
     <script type="module" src="/assets/page.mjs"></script>
   `;
 
@@ -582,15 +561,7 @@ function bikePage(bike) {
           { "@type": "ListItem", position: 3, name: bikeLabel(bike), item: `${SITE_ORIGIN}/bikes/${bike.id}/` },
         ],
       },
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity: faqs.map((f) => ({
-          "@type": "Question",
-          name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: f.a },
-        })),
-      },
+      faqPageJsonLd(faqs),
     ],
     body,
   }).replace("<body>", `<body data-bike-id="${esc(bike.id)}">`);
@@ -608,28 +579,13 @@ function rackPage(rack) {
       </tr>`
     )
     .join("");
-  const faqs = [
-    {
-      q: `Which hitch sizes does the ${rackLabel(rack)} fit?`,
-      a: `Published hitch sizes: ${(rack.hitch_sizes_in || []).map((s) => `${s} inch`).join(" and ")}.`,
-    },
-    {
-      q: `What is the per-bike weight limit?`,
-      a: `2 inch rating: ${specValue(rack.max_weight_per_bike_lbs_2in, " lbs")}. 1.25 inch rating: ${specValue(
-        rack.max_weight_per_bike_lbs_1_25in,
-        " lbs"
-      )}.`,
-    },
-    {
-      q: "How are unpublished limits handled?",
-      a: "If max tire width, wheelbase, or a hitch-specific capacity is null, the matrix shows Verify instead of a guaranteed fit.",
-    },
-  ];
+  const faqs = rackFaqs(rack, data.ebikes);
   const body = `
     <section class="hero">
       <p class="kicker">Rack compatibility</p>
       <h1>Which eBikes Fit the ${esc(rackLabel(rack))}? (40-Model Compatibility Matrix)</h1>
       <p class="lede">Default matrix: 2" hitch, battery removal allowed, stock fenders as published for each bike.</p>
+      <p><a href="/tools/hitch-weight-calculator/?rack=${esc(rack.id)}">Check the weight</a></p>
       ${archiveNote(rack.notes)}
     </section>
     ${rackSpecCard(rack)}
@@ -662,10 +618,7 @@ function rackPage(rack) {
         </table>
       </div>
     </section>
-    <section class="panel">
-      <h2>FAQ</h2>
-      ${faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}
-    </section>
+    ${faqSectionHtml(faqs, esc)}
     <script type="module" src="/assets/page.mjs"></script>
   `;
   return layout({
@@ -683,18 +636,104 @@ function rackPage(rack) {
           { "@type": "ListItem", position: 3, name: rackLabel(rack), item: `${SITE_ORIGIN}/racks/${rack.id}/` },
         ],
       },
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity: faqs.map((f) => ({
-          "@type": "Question",
-          name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: f.a },
-        })),
-      },
+      faqPageJsonLd(faqs),
     ],
     body,
   }).replace("<body>", `<body data-rack-id="${esc(rack.id)}">`);
+}
+
+function calculatorPage() {
+  const embedSnippet = `<iframe src="${SITE_ORIGIN}/tools/hitch-weight-calculator/?embed=1" title="eBike hitch weight calculator from eBikeRackFit" width="100%" height="920" style="border:1px solid #d5ddd7;border-radius:12px" loading="lazy"></iframe>
+<p>Hitch weight calculator by <a href="${SITE_ORIGIN}/tools/hitch-weight-calculator/">eBikeRackFit</a></p>`;
+  const body = `
+    <section class="hero">
+      <p class="kicker">Hitch weight calculator</p>
+      <h1>Will this eBike load stay within the rack and hitch ratings?</h1>
+      <p class="lede">Pick one or two catalog eBikes, a hitch rack, and your receiver size. The calculator totals published bike weights plus rack weight, then checks per-bike limits, rack capacity, and an optional vehicle tongue-weight rating.</p>
+    </section>
+    <section class="panel" aria-labelledby="calc-form-heading">
+      <h2 id="calc-form-heading">Load inputs</h2>
+      <div class="count-tabs" role="group" aria-label="Bike count">
+        <button type="button" class="tab" data-count="1" aria-pressed="true">1 Bike</button>
+        <button type="button" class="tab" data-count="2" aria-pressed="false">2 Bikes</button>
+      </div>
+      <div class="form-grid" style="margin-top:12px">
+        <label class="field" for="bike-1">Bike 1
+          <select id="bike-1"></select>
+        </label>
+        <label class="field" id="bike-2-wrap" for="bike-2" hidden>Bike 2
+          <select id="bike-2"></select>
+        </label>
+        <label class="field" for="weight-1">Bike 1 weight (lb)
+          <input id="weight-1" type="number" min="0" step="0.1" inputmode="decimal" autocomplete="off">
+          <span class="fine" id="weight-1-kg">kg shown when a weight is known</span>
+          <span class="fine" id="weight-1-note">Pick a bike to pre-fill weight</span>
+        </label>
+        <label class="field" id="weight-2-wrap" for="weight-2" hidden>Bike 2 weight (lb)
+          <input id="weight-2" type="number" min="0" step="0.1" inputmode="decimal" autocomplete="off">
+          <span class="fine" id="weight-2-kg">kg shown when a weight is known</span>
+          <span class="fine" id="weight-2-note">Pick a bike to pre-fill weight</span>
+        </label>
+        <label class="field" for="rack-select">Hitch rack
+          <select id="rack-select"></select>
+        </label>
+        <label class="field" for="rack-weight">Rack weight (lb)
+          <input id="rack-weight" type="number" min="0" step="0.1" inputmode="decimal" autocomplete="off">
+          <span class="fine" id="rack-weight-kg">kg shown when a weight is known</span>
+          <span class="fine" id="rack-weight-note">Pick a rack to pre-fill weight and capacity</span>
+        </label>
+      </div>
+      <p class="fine" id="rack-limits"></p>
+      <fieldset class="panel tight">
+        <legend>Vehicle hitch receiver</legend>
+        <label class="toggle-row"><input type="radio" name="hitch" id="hitch-2" data-hitch value="2" checked> 2" receiver</label>
+        <label class="toggle-row"><input type="radio" name="hitch" id="hitch-125" data-hitch value="1.25"> 1.25" receiver</label>
+      </fieldset>
+      <label class="field" for="tongue-weight">Vehicle tongue-weight rating (lb, optional)
+        <input id="tongue-weight" type="number" min="0" step="1" inputmode="decimal" autocomplete="off" placeholder="From the owner's manual or hitch sticker">
+      </label>
+      <label class="toggle-row"><input id="remove-battery" type="checkbox"> Remove batteries and subtract each published battery weight</label>
+      <p class="fine">Manual weight overrides stay in pounds. Kilograms are shown for reference. Unpublished dataset values stay marked for manufacturer verification.</p>
+    </section>
+    <section class="panel" aria-labelledby="calc-result-heading">
+      <h2 id="calc-result-heading">Result</h2>
+      <div id="calc-live" class="sr-only" aria-live="polite"></div>
+      <div id="calc-results" aria-live="polite">
+        <div class="empty">Select an eBike and a hitch rack to calculate the load.</div>
+      </div>
+      <noscript><p class="note">This calculator needs JavaScript to total the selected bikes and rack. The published weights and limits are also listed on each bike and rack page.</p></noscript>
+    </section>
+    <section class="panel" aria-labelledby="embed-heading">
+      <h2 id="embed-heading">Embed this calculator</h2>
+      <p>Copy this snippet to embed the calculator. Please keep the credit link to ebikerackfit.com.</p>
+      <label class="field" for="embed-snippet">Embed code
+        <textarea id="embed-snippet" readonly rows="5">${esc(embedSnippet)}</textarea>
+      </label>
+      <div class="cta-row">
+        <button type="button" class="btn secondary" id="copy-embed">Copy embed code</button>
+      </div>
+    </section>
+    <script type="module" src="/assets/calculator.mjs"></script>
+  `;
+  return layout({
+    title: "eBike Hitch Weight Calculator | eBikeRackFit",
+    description:
+      "Add catalog eBike weights, rack weight, hitch size, and an optional vehicle tongue-weight rating. See pass, close-to-limit, or over-limit results from published specs.",
+    canonical: `${SITE_ORIGIN}/tools/hitch-weight-calculator/`,
+    current: "/tools/hitch-weight-calculator/",
+    body,
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        name: "eBike Hitch Weight Calculator",
+        url: `${SITE_ORIGIN}/tools/hitch-weight-calculator/`,
+        applicationCategory: "UtilityApplication",
+        operatingSystem: "Any",
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      },
+    ],
+  });
 }
 
 function methodologyPage() {
@@ -837,7 +876,7 @@ function aboutPage() {
       </section>
       <section class="panel">
         <h2>Affiliate disclosure</h2>
-        <p>${DISCLOSURE} Amazon links use the tag <code>${esc(data.meta.amazon_tag)}</code> and appear only when the dataset has a verified ASIN. MSRP figures, when present, are reference tiers, not live checkout prices.</p>
+        <p>${DISCLOSURE} Amazon links use the tag <code>${esc(AMAZON_TAG)}</code> and appear only when the dataset has a verified ASIN. MSRP figures, when present, are reference tiers, not live checkout prices.</p>
       </section>
       <section class="panel">
         <h2>Safety and fitment disclaimer</h2>
@@ -866,10 +905,11 @@ eBikeRackFit answers whether one or two specific eBikes fit a hitch rack with a 
 - Raw structured data: ${SITE_ORIGIN}/data/fitment.json
 - 40 eBikes and 15 hitch racks
 - Null means the official source did not publish the value
-- Amazon links use tag ${data.meta.amazon_tag} only when amazon_asin is present
+- Amazon links use tag ${AMAZON_TAG} only when amazon_asin is present
 
 ## Key pages
 - Checker: ${SITE_ORIGIN}/
+- Hitch weight calculator: ${SITE_ORIGIN}/tools/hitch-weight-calculator/
 - eBikes: ${SITE_ORIGIN}/bikes/
 - Racks: ${SITE_ORIGIN}/racks/
 - Methodology: ${SITE_ORIGIN}/methodology/
@@ -942,6 +982,7 @@ function build() {
   write("index.html", homepage());
   write("bikes/index.html", bikesIndex());
   write("racks/index.html", racksIndex());
+  write("tools/hitch-weight-calculator/index.html", calculatorPage());
   write("methodology/index.html", methodologyPage());
   write("about/index.html", aboutPage());
   write("privacy/index.html", privacyPage());
@@ -951,6 +992,7 @@ function build() {
     `${SITE_ORIGIN}/`,
     `${SITE_ORIGIN}/bikes/`,
     `${SITE_ORIGIN}/racks/`,
+    `${SITE_ORIGIN}/tools/hitch-weight-calculator/`,
     `${SITE_ORIGIN}/methodology/`,
     `${SITE_ORIGIN}/about/`,
     `${SITE_ORIGIN}/privacy/`,
@@ -980,6 +1022,8 @@ function build() {
   cpSync(join(root, "src/copy.mjs"), join(dist, "assets/copy.mjs"));
   cpSync(join(root, "src/checker.mjs"), join(dist, "assets/checker.mjs"));
   cpSync(join(root, "src/page.mjs"), join(dist, "assets/page.mjs"));
+  cpSync(join(root, "src/hitch-weight.mjs"), join(dist, "assets/hitch-weight.mjs"));
+  cpSync(join(root, "src/calculator.mjs"), join(dist, "assets/calculator.mjs"));
 
   const publicDir = join(root, "public");
   rmSync(publicDir, { recursive: true, force: true });
