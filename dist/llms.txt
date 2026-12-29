@@ -8,10 +8,11 @@ eBikeRackFit answers whether one or two specific eBikes fit a hitch rack with a 
 - Raw structured data: https://ebikerackfit.com/data/fitment.json
 - 40 eBikes and 15 hitch racks
 - Null means the official source did not publish the value
-- Amazon links use tag smartdeskdojo-20 only when amazon_asin is present
+- Amazon links use tag ebikerackfit-20 only when amazon_asin is present
 
 ## Key pages
 - Checker: https://ebikerackfit.com/
+- Hitch weight calculator: https://ebikerackfit.com/tools/hitch-weight-calculator/
 - eBikes: https://ebikerackfit.com/bikes/
 - Racks: https://ebikerackfit.com/racks/
 - Methodology: https://ebikerackfit.com/methodology/

@@ -5,7 +5,7 @@
 
 import { buyerFenderNote } from "./copy.mjs";
 
-export const AMAZON_TAG = "smartdeskdojo-20";
+export const AMAZON_TAG = "ebikerackfit-20";
 export const SITE_ORIGIN = "https://ebikerackfit.com";
 
 export function formatLbs(n) {
@@ -18,9 +18,9 @@ export function formatIn(n) {
   return Number.isInteger(n) ? String(n) : String(n);
 }
 
-export function amazonUrl(asin, tag = AMAZON_TAG) {
+export function amazonUrl(asin) {
   if (!asin) return null;
-  return `https://www.amazon.com/dp/${asin}?tag=${tag}`;
+  return `https://www.amazon.com/dp/${asin}?tag=${AMAZON_TAG}`;
 }
 
 export function bikeLabel(bike) {
